@@ -1,0 +1,583 @@
+/* =========================================================
+   BASIC SETTINGS
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f4f7fb;
+
+    color: #1f2937;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header {
+
+    background: #172554;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 30px 20px;
+
+}
+
+
+header h1 {
+
+    margin: 0;
+
+    font-size: 32px;
+
+}
+
+
+header p {
+
+    margin-top: 10px;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main {
+
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: 30px auto;
+
+}
+
+
+/* =========================================================
+   MONITORED FOLDER
+========================================================= */
+
+.folder-section {
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.08);
+
+}
+
+
+.folder-section h2 {
+
+    margin-top: 0;
+
+}
+
+
+#folderPath {
+
+    background: #f1f5f9;
+
+    padding: 12px;
+
+    border-radius: 6px;
+
+    word-break: break-all;
+
+}
+
+
+/* =========================================================
+   TEST ALARM SECTION
+========================================================= */
+
+.test-section {
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.08);
+
+}
+
+
+.test-section h2 {
+
+    margin-top: 0;
+
+}
+
+
+.test-section p {
+
+    color: #64748b;
+
+}
+
+
+/* =========================================================
+   TEST ALARM BUTTON
+========================================================= */
+
+#testAlarmButton {
+
+    background: #2563eb;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 22px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+}
+
+
+#testAlarmButton:hover {
+
+    background: #1d4ed8;
+
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card {
+
+    background: white;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.08);
+
+}
+
+
+.card h3 {
+
+    margin-top: 0;
+
+    color: #475569;
+
+}
+
+
+.score {
+
+    font-size: 42px;
+
+    font-weight: bold;
+
+    color: #2563eb;
+
+}
+
+
+.number {
+
+    font-size: 42px;
+
+    font-weight: bold;
+
+    color: #2563eb;
+
+}
+
+
+.risk-level {
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================================================
+   RISK COLORS
+========================================================= */
+
+.safe {
+
+    color: #16a34a;
+
+}
+
+
+.suspicious {
+
+    color: #ea580c;
+
+}
+
+
+.high-risk {
+
+    color: #dc2626;
+
+}
+
+
+/* =========================================================
+   RANSOMWARE ALARM
+========================================================= */
+
+.alarm-box {
+
+    background: #dc2626;
+
+    color: white;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    margin-bottom: 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    box-shadow:
+        0 4px 15px rgba(220, 38, 38, 0.3);
+
+    animation:
+        alarmBlink 0.8s infinite;
+
+}
+
+
+.alarm-box h2 {
+
+    margin: 0;
+
+}
+
+
+.alarm-box p {
+
+    margin-bottom: 0;
+
+}
+
+
+/* =========================================================
+   STOP ALARM BUTTON
+========================================================= */
+
+.stop-button {
+
+    background: white;
+
+    color: #dc2626;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+}
+
+
+.stop-button:hover {
+
+    background: #f1f5f9;
+
+}
+
+
+/* =========================================================
+   HIDE ALARM
+========================================================= */
+
+.hidden {
+
+    display: none;
+
+}
+
+
+/* =========================================================
+   ALARM ANIMATION
+========================================================= */
+
+@keyframes alarmBlink {
+
+    0% {
+
+        opacity: 1;
+
+    }
+
+    50% {
+
+        opacity: 0.65;
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* =========================================================
+   PANELS
+========================================================= */
+
+.panel {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.08);
+
+}
+
+
+.panel h2 {
+
+    margin-top: 0;
+
+}
+
+
+/* =========================================================
+   DETECTION REASONS
+========================================================= */
+
+#reasons {
+
+    padding-left: 20px;
+
+}
+
+
+#reasons li {
+
+    margin-bottom: 8px;
+
+}
+
+
+/* =========================================================
+   SUSPICIOUS FILE
+========================================================= */
+
+.suspicious-file {
+
+    background: #fef2f2;
+
+    border-left: 5px solid #dc2626;
+
+    padding: 15px;
+
+    margin-bottom: 10px;
+
+    border-radius: 6px;
+
+}
+
+
+.suspicious-file p {
+
+    word-break: break-all;
+
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-container {
+
+    overflow-x: auto;
+
+}
+
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+th {
+
+    background: #e2e8f0;
+
+    padding: 12px;
+
+    text-align: left;
+
+}
+
+
+td {
+
+    padding: 12px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+}
+
+
+tr:hover {
+
+    background: #f8fafc;
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+
+    text-align: center;
+
+    padding: 25px;
+
+    background: #172554;
+
+    color: white;
+
+    margin-top: 40px;
+
+}
+
+
+footer p {
+
+    margin: 5px;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .dashboard {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .dashboard {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .alarm-box {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        gap: 15px;
+
+    }
+
+
+    header h1 {
+
+        font-size: 25px;
+
+    }
+
+}

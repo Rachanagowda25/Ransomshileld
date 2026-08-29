@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RansomGuard AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header>
+
+        <h1>🛡️ RansomGuard AI</h1>
+
+        <p>
+            Real-Time Ransomware Behaviour Detection System
+        </p>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             MONITORED FOLDER
+        ================================================== -->
+
+        <section class="folder-section">
+
+            <h2>📁 Monitored Folder</h2>
+
+            <p id="folderPath">
+                {{ monitored_folder }}
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             DASHBOARD CARDS
+        ================================================== -->
+
+        <section class="dashboard">
+
+
+            <!-- RISK SCORE -->
+
+            <div class="card">
+
+                <h3>Risk Score</h3>
+
+                <div
+                    class="score"
+                    id="riskScore"
+                >
+                    0
+                </div>
+
+                <p>
+                    out of 100
+                </p>
+
+            </div>
+
+
+            <!-- RISK LEVEL -->
+
+            <div class="card">
+
+                <h3>Risk Level</h3>
+
+                <div
+                    class="risk-level safe"
+                    id="riskLevel"
+                >
+                    SAFE
+                </div>
+
+            </div>
+
+
+            <!-- SUSPICIOUS FILES -->
+
+            <div class="card">
+
+                <h3>Suspicious Files</h3>
+
+                <div
+                    class="number"
+                    id="suspiciousCount"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <!-- SECURITY ALERTS -->
+
+            <div class="card">
+
+                <h3>Security Alerts</h3>
+
+                <div
+                    class="number"
+                    id="alertCount"
+                >
+                    0
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RANSOMWARE ALARM
+        ================================================== -->
+
+        <section
+            id="alarmBox"
+            class="alarm-box hidden"
+        >
+
+            <div>
+
+                <h2>
+                    🚨 RANSOMWARE ALERT!
+                </h2>
+
+                <p>
+                    Suspicious ransomware behaviour detected.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="stopAlarmButton"
+                class="stop-button"
+            >
+                🔇 STOP ALARM
+            </button>
+
+        </section>
+
+
+        <!-- =================================================
+             DETECTION REASONS
+        ================================================== -->
+
+        <section class="panel">
+
+            <h2>
+                ⚠️ Detection Reasons
+            </h2>
+
+            <ul id="reasons">
+
+                <li>
+                    No suspicious behaviour detected.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- =================================================
+             SUSPICIOUS FILES
+        ================================================== -->
+
+        <section class="panel">
+
+            <h2>
+                🚨 Suspicious Files
+            </h2>
+
+            <div id="suspiciousFiles">
+
+                <p>
+                    No suspicious files detected.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RECENT FILE EVENTS
+        ================================================== -->
+
+        <section class="panel">
+
+            <h2>
+                📋 Recent File Events
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Time
+                            </th>
+
+                            <th>
+                                Event
+                            </th>
+
+                            <th>
+                                File
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="eventsTable">
+
+                        <tr>
+
+                            <td colspan="4">
+                                No events detected.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SECURITY ALERTS
+        ================================================== -->
+
+        <section class="panel">
+
+            <h2>
+                🔔 Security Alerts
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Time
+                            </th>
+
+                            <th>
+                                Score
+                            </th>
+
+                            <th>
+                                Level
+                            </th>
+
+                            <th>
+                                Reason
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="alertsTable">
+
+                        <tr>
+
+                            <td colspan="4">
+                                No alerts.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <p>
+            RansomGuard AI © 2026
+        </p>
+
+        <p>
+            Behaviour-based ransomware detection
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================================
+         RANSOMWARE ALARM AUDIO
+    ====================================================== -->
+
+    <audio
+        id="ransomwareAlarm"
+        preload="auto"
+        loop
+    >
+
+        <source
+            src="{{ url_for('static', filename='sounds/ransomware_alarm.wav') }}"
+            type="audio/wav"
+        >
+
+        Your browser does not support audio.
+
+    </audio>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+
+</body>
+
+</html>
